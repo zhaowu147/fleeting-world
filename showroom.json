@@ -1,0 +1,62 @@
+{
+  "poster": "./assets/runway/film/poster.webp?v=ivory-mask-lock-1",
+  "stride": "./assets/runway/film/stride/index.json",
+  "looks": [
+    {
+      "id": "trench",
+      "name": "浅灰褐系带风衣",
+      "piece": "./assets/runway/film/piece.webp",
+      "film": "walk.mp4",
+      "fogHex": "#DDD6CA"
+    },
+    {
+      "id": "ivory",
+      "name": "象牙白真丝披衫",
+      "piece": "./assets/runway/piece-02.webp",
+      "film": "look-02.mp4",
+      "fogHex": "#E1DBD0"
+    },
+    {
+      "id": "charcoal",
+      "name": "炭灰雕塑套装",
+      "piece": "./assets/runway/piece-03.webp",
+      "film": "look-03.mp4",
+      "fogHex": "#D7D3CC"
+    },
+    {
+      "id": "rose",
+      "name": "烟粉褶裥长裙",
+      "piece": "./assets/runway/piece-04.webp",
+      "film": "look-04.mp4",
+      "fogHex": "#DDD5D1"
+    },
+    {
+      "id": "monochrome",
+      "name": "黑白拼接套装",
+      "piece": "./assets/runway/piece-05.webp",
+      "film": "look-05.mp4",
+      "fogHex": "#DADAD6"
+    },
+    {
+      "id": "oxblood",
+      "name": "勃艮第红束腰风衣",
+      "piece": "./assets/runway/piece-06.webp",
+      "film": "look-06.mp4",
+      "fogHex": "#DACDCA"
+    },
+    {
+      "id": "moss",
+      "name": "苔绿短夹克阔腿裤",
+      "piece": "./assets/runway/piece-07.webp",
+      "film": "look-07.mp4",
+      "fogHex": "#D5D7C7"
+    },
+    {
+      "id": "midnight",
+      "name": "午夜蓝斜裁礼服",
+      "piece": "./assets/runway/piece-08.webp",
+      "film": "look-08.mp4",
+      "fogHex": "#CFD2D6"
+    }
+  ]
+}

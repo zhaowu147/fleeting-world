@@ -1,0 +1,78 @@
+{
+  "poster": "./assets/runway/film/poster.webp",
+  "stride": "./assets/runway/film/stride/index.json",
+  "looks": [
+    {
+      "id": "trench",
+      "name": "浅灰褐系带风衣",
+      "piece": "./assets/runway/film/piece.webp",
+      "film": "walk.mp4",
+      "fogHex": "#DDD6CA",
+      "pieceSha256": "837d5b90d919a938f982a59c1d3acf06af677cb6beec835c0f01599d77e383da",
+      "videoSha256": "fddac0d0ab8d3bf4ea931bcea0345d726108bc5b886e1d4f6198d76214fc8859"
+    },
+    {
+      "id": "ivory",
+      "name": "象牙白真丝披衫",
+      "piece": "./assets/runway/piece-02.webp",
+      "film": "look-02.mp4",
+      "fogHex": "#E1DBD0",
+      "pieceSha256": "10bc85de29b0446e8b8af9ef94f3571d6ded0fe76b6f6f756819341e3fff4642",
+      "videoSha256": "819f1450891f6a28c233f41b19ebdb5f784831c47c10579701cb92f12898ca21"
+    },
+    {
+      "id": "charcoal",
+      "name": "炭灰雕塑套装",
+      "piece": "./assets/runway/piece-03.webp",
+      "film": "look-03.mp4",
+      "fogHex": "#D7D3CC",
+      "pieceSha256": "cc9ad8f7aeece9413d32f3d94455e04a6c58eebd72228b8b0e6f7e48643d9e9b",
+      "videoSha256": "92d43f543ddeb87f4b5dca5e36aaf46321a94d8451405e3de9c1fbdd1d9e2000"
+    },
+    {
+      "id": "rose",
+      "name": "烟粉褶裥长裙",
+      "piece": "./assets/runway/piece-04.webp",
+      "film": "look-04.mp4",
+      "fogHex": "#DDD5D1",
+      "pieceSha256": "144f687ea47762eaf28ec451a5dbd0955813df8cb0d4ff2fc2a144ad7ab26fb2",
+      "videoSha256": "d2804b3a1973240eb1fa7e9463a1f94b7b6801c1e949bf8cbf31b69e29f55dde"
+    },
+    {
+      "id": "monochrome",
+      "name": "黑白拼接套装",
+      "piece": "./assets/runway/piece-05.webp",
+      "film": "look-05.mp4",
+      "fogHex": "#DADAD6",
+      "pieceSha256": "a82c1d5141d7923d84cc286cc987435ccfd22c4724f42cd68d9c64c089c0c450",
+      "videoSha256": "8316e5470475196e69c1f11f64d892eac24ae6936ed2753f858b23c5f39b85c5"
+    },
+    {
+      "id": "oxblood",
+      "name": "勃艮第红束腰风衣",
+      "piece": "./assets/runway/piece-06.webp",
+      "film": "look-06.mp4",
+      "fogHex": "#DACDCA",
+      "pieceSha256": "ee743c6b31b5f2b0a9959766ec6af08d8ab79b9c743efac31254f070d8dca612",
+      "videoSha256": "035c68397440976705b7594712f8922ffd93df989f66f96fe827de4823443669"
+    },
+    {
+      "id": "moss",
+      "name": "苔绿短夹克阔腿裤",
+      "piece": "./assets/runway/piece-07.webp",
+      "film": "look-07.mp4",
+      "fogHex": "#D5D7C7",
+      "pieceSha256": "98b58d05555ef4f5dd6b2602cad128d40277485295ed30db8366335062955b44",
+      "videoSha256": "fd13d935aa35e18b63f659d0f4dc55e64b69f08e959e4cf29e23e8ea08a96d82"
+    },
+    {
+      "id": "midnight",
+      "name": "午夜蓝斜裁礼服",
+      "piece": "./assets/runway/piece-08.webp",
+      "film": "look-08.mp4",
+      "fogHex": "#CFD2D6",
+      "pieceSha256": "8c32630c6d719cbd30522d44abd68929e7a459356c271b00e26ffc30f5273cd3",
+      "videoSha256": "f53e1cef50d5f807eb33a261ee081455e280585b24503921225cb53376a94a90"
+    }
+  ]
+}

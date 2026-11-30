@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FLEETING WORLD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+SC:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=autoplay-1" />
+</head>
+<body class="is-loading" data-look="0">
+  <!-- Minimalist Sunlit Architectural Gallery Backdrop -->
+  <div class="gallery-bg" aria-hidden="true">
+    <div class="gallery-light"></div>
+    <div class="gallery-grain"></div>
+  </div>
+
+  <!-- Layer 1 (Behind Model & 3D Gallery): Monumental Editorial Masthead -->
+  <header class="masthead" id="masthead" aria-label="FLEETING WORLD">
+    <h1 class="masthead-title" id="mastheadTitle">
+      <span class="word-mask"><span class="word" style="--i:0">FLEETING</span></span>
+      <span class="word-space" aria-hidden="true"></span>
+      <span class="word-mask"><span class="word word--italic" style="--i:1">WORLD</span></span>
+    </h1>
+  </header>
+
+  <p id="showroomError" role="alert" hidden></p>
+  <canvas id="webglStage" aria-hidden="true"></canvas>
+
+  <!-- Opening Sculptural Seam Curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-half curtain-half--left"></div>
+    <div class="curtain-half curtain-half--right"></div>
+    <div class="curtain-seam"></div>
+  </div>
+
+  <!-- Pure Geometric Right Hairline Rail (Zero text) -->
+  <nav class="rail" id="rail" aria-label="浏览秀场服装"></nav>
+
+  <!-- Layer 4: Minimalist Bottom Portal ('前往首页') -->
+  <div class="portal-dock" id="portalDock">
+    <a href="#home" class="portal-btn" id="enterBtn">
+      <span class="portal-bg" aria-hidden="true"></span>
+      <span class="portal-border" aria-hidden="true"></span>
+      <span class="portal-inner" id="portalInner">
+        <span class="portal-label">前往首页</span>
+        <span class="portal-arrow" aria-hidden="true">
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none">
+            <line x1="0" y1="5" x2="20" y2="5" stroke="currentColor" stroke-width="0.85" />
+            <path d="M16.5 1.3L20.5 5L16.5 8.7" stroke="currentColor" stroke-width="0.85" />
+          </svg>
+        </span>
+      </span>
+    </a>
+  </div>
+
+  <button
+    type="button"
+    id="autoplayToggle"
+    class="autoplay-toggle"
+    aria-label="自动换装"
+    aria-pressed="true"
+    title="暂停自动换装"
+    hidden
+  ></button>
+
+  <!-- Minimalist Home Shell (Cinematic Destination when clicking '前往首页') -->
+  <section class="home-shell" id="homeShell" aria-hidden="true">
+    <div class="home-top">
+      <span class="home-brand">FLEETING <em>WORLD</em></span>
+      <button class="home-back" id="backToLanding" aria-label="返回落地页">
+        <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
+          <line x1="24" y1="5" x2="2" y2="5" stroke="currentColor" stroke-width="0.85" />
+          <path d="M5.8 1.3L1.5 5L5.8 8.7" stroke="currentColor" stroke-width="0.85" />
+        </svg>
+      </button>
+    </div>
+    <div class="home-stage">
+      <figure class="home-frame home-frame--full"><img alt="" /></figure>
+      <figure class="home-frame"><img alt="" /></figure>
+      <figure class="home-frame home-frame--detail"><img alt="" /></figure>
+    </div>
+  </section>
+
+  <!-- Custom Sculptural Dual-Ring Pointer -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+  </div>
+
+  <script type="module" src="./scene.js?v=scheme-c-1"></script>
+</body>
+</html>

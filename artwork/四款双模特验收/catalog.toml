@@ -1,0 +1,2 @@
+# A 和 B 共用 garments/ 中的四张图。改为 "videos/B" 即可切换整组。
+videos = "videos/A"

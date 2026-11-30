@@ -1,0 +1,779 @@
+:root {
+  --bg-top: #f2eee7;
+  --bg-mid: #e9e3d9;
+  --bg-bottom: #ddd5c9;
+  --fg: #1b1917;
+  --fg-soft: rgba(27, 25, 23, 0.34);
+  --fg-hairline: rgba(27, 25, 23, 0.36);
+  --fg-invert: #f6f3ed;
+  --masthead-ink: rgba(27, 25, 23, 0.86);
+
+  --ease-silk: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-editorial: 'Cormorant Garamond', 'Didot', 'Bodoni 72', 'Baskerville', Georgia, serif;
+  --font-zh: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+
+/* Adaptive quiet studio warmth per outfit */
+body[data-look="0"] {
+  --bg-top: #f2eee6;
+  --bg-mid: #e9e2d7;
+  --bg-bottom: #dcd4c7;
+}
+body[data-look="1"] {
+  --bg-top: #f5f2ec;
+  --bg-mid: #ece7de;
+  --bg-bottom: #e0d9ce;
+}
+body[data-look="2"] {
+  --bg-top: #eceae5;
+  --bg-mid: #e1ded8;
+  --bg-bottom: #d3cfc8;
+}
+body[data-look="3"] {
+  --bg-top: #f1ece9;
+  --bg-mid: #e6ded9;
+  --bg-bottom: #d9cfca;
+}
+body[data-look="4"] {
+  --bg-top: #efefef;
+  --bg-mid: #e4e4e2;
+  --bg-bottom: #d6d6d3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-mid);
+  color: var(--fg);
+  font-family: var(--font-editorial);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+/* ==========================================================================
+   Gallery Architectural Backdrop
+   ========================================================================== */
+
+.gallery-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 34%,
+    var(--bg-top) 0%,
+    var(--bg-mid) 56%,
+    var(--bg-bottom) 100%
+  );
+  transition: background 1.2s var(--ease-silk);
+}
+
+.gallery-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 253, 249, 0.36) 0%,
+      rgba(255, 253, 249, 0.08) 38%,
+      rgba(255, 253, 249, 0.0) 62%,
+      rgba(20, 18, 16, 0.06) 100%
+    ),
+    radial-gradient(
+      ellipse 44% 12% at 50% 91%,
+      rgba(22, 19, 16, 0.14) 0%,
+      rgba(22, 19, 16, 0.0) 75%
+    );
+}
+
+.gallery-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(20, 18, 16, 0.7) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+/* ==========================================================================
+   Layer 1: Monumental Background Masthead (Behind Model & 3D Orbit)
+   ========================================================================== */
+
+.masthead {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(0.6rem, 3vh, 3rem);
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.9s var(--ease-silk);
+}
+
+body.is-entering .masthead {
+  opacity: 0;
+}
+
+.masthead-title {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-editorial);
+  font-weight: 300;
+  font-size: min(8.6vw, 9vh, 8.8rem);
+  line-height: 0.95;
+  letter-spacing: calc(0.095em + var(--motion-tracking, 0em));
+  padding-left: 0.095em;
+  color: var(--masthead-ink);
+  white-space: nowrap;
+  transition: letter-spacing 0.9s var(--ease-silk);
+}
+
+.word-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.04em 0.14em;
+  margin: -0.08em -0.04em -0.14em;
+}
+
+.word {
+  display: inline-block;
+  transform: translate3d(0, 118%, 0);
+  opacity: 0;
+  transition:
+    transform 1.35s var(--ease-silk) calc(0.28s + var(--i) * 0.14s),
+    opacity 1.05s ease calc(0.28s + var(--i) * 0.14s);
+}
+
+.word--italic {
+  font-style: italic;
+}
+
+body.is-ready .word {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Layer 2 & 3: Full-Screen True 3D Three.js Stage
+   ========================================================================== */
+
+#webglStage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 5;
+  transition: opacity 0.85s var(--ease-silk), transform 1.1s var(--ease-silk);
+}
+
+body.is-entering #webglStage {
+  opacity: 0;
+  transform: scale(0.975);
+}
+
+/* ==========================================================================
+   Opening Sculptural Seam Curtain
+   ========================================================================== */
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.curtain-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background: #ece7df;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.35s var(--ease-silk);
+  will-change: transform;
+}
+
+.curtain-half--left {
+  left: 0;
+}
+
+.curtain-half--right {
+  right: 0;
+}
+
+.curtain-seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 100vh;
+  background: rgba(27, 25, 23, 0.2);
+  transform: translate(-50%, -50%) scaleY(0);
+  transform-origin: center center;
+  animation: seamDraw 0.78s var(--ease-expo) 0.08s forwards;
+}
+
+@keyframes seamDraw {
+  0% {
+    transform: translate(-50%, -50%) scaleY(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+body.is-ready .curtain {
+  visibility: hidden;
+  transition: visibility 0s linear 1.4s;
+}
+
+body.is-ready .curtain-seam {
+  animation: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0);
+  transition: opacity 0.3s ease;
+}
+
+body.is-ready .curtain-half--left {
+  transform: translate3d(-101%, 0, 0);
+}
+
+body.is-ready .curtain-half--right {
+  transform: translate3d(101%, 0, 0);
+}
+
+/* ==========================================================================
+   Pure Geometric Hairline Rail (Zero Text)
+   ========================================================================== */
+
+.rail {
+  position: fixed;
+  right: clamp(1.4rem, 2.9vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 13px;
+  opacity: 0;
+  transition: opacity 1s var(--ease-silk) 0.72s;
+}
+
+body.is-ready .rail {
+  opacity: 1;
+}
+
+body.is-entering .rail {
+  opacity: 0;
+}
+
+.rail-tick {
+  width: 44px;
+  height: 18px;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  outline: none;
+}
+
+.rail-line {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: var(--fg-soft);
+  transition:
+    width 0.7s var(--ease-silk),
+    background-color 0.7s var(--ease-silk);
+}
+
+.rail-tick:hover .rail-line {
+  width: 26px;
+  background: var(--fg);
+}
+
+.rail-tick.is-active .rail-line {
+  width: 40px;
+  background: var(--fg);
+}
+
+.rail-tick:focus-visible {
+  outline: 1px solid var(--fg-hairline);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Bottom Magnetic Portal ('前往首页')
+   ========================================================================== */
+
+.portal-dock {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1.8rem, 4.4vh, 3.4rem);
+  transform: translate3d(-50%, 18px, 0);
+  z-index: 15;
+  opacity: 0;
+  transition:
+    opacity 1.1s var(--ease-silk) 0.65s,
+    transform 1.2s var(--ease-silk) 0.65s;
+}
+
+body.is-ready .portal-dock {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+body.is-entering .portal-dock {
+  opacity: 0;
+  transform: translate3d(-50%, 14px, 0);
+}
+
+.portal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 34px 13px 38px;
+  text-decoration: none;
+  color: var(--fg);
+  overflow: hidden;
+  border-radius: 0;
+  isolation: isolate;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(246, 242, 236, 0.44);
+  transition:
+    color 0.62s var(--ease-silk),
+    background-color 0.62s var(--ease-silk);
+  will-change: transform;
+}
+
+.portal-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--fg-hairline);
+  pointer-events: none;
+  transition: border-color 0.62s var(--ease-silk);
+}
+
+.portal-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.65s var(--ease-silk);
+  z-index: -1;
+}
+
+.portal-btn:hover,
+.portal-btn:focus-visible {
+  color: var(--fg-invert);
+  outline: none;
+}
+
+.portal-btn:hover .portal-border,
+.portal-btn:focus-visible .portal-border {
+  border-color: var(--fg);
+}
+
+.portal-btn:hover .portal-bg,
+.portal-btn:focus-visible .portal-bg {
+  transform: scaleY(1);
+}
+
+.portal-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  will-change: transform;
+}
+
+.portal-label {
+  font-family: var(--font-zh);
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.34em;
+  line-height: 1;
+}
+
+.portal-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.62s var(--ease-silk);
+}
+
+.portal-btn:hover .portal-arrow {
+  transform: translate3d(5px, 0, 0);
+}
+
+.autoplay-toggle {
+  position: fixed;
+  right: max(clamp(1.4rem, 2.9vw, 2.5rem), env(safe-area-inset-right));
+  bottom: max(clamp(1.8rem, 4.4vh, 3.4rem), env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  touch-action: manipulation;
+}
+
+.autoplay-toggle[hidden],
+body.is-entering .autoplay-toggle,
+body.is-home .autoplay-toggle {
+  display: none;
+}
+
+.autoplay-toggle::before,
+.autoplay-toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.autoplay-toggle::before {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--fg-hairline);
+}
+
+.autoplay-toggle::after {
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
+  margin-left: 2px;
+}
+
+.autoplay-toggle[aria-pressed="true"]::after {
+  width: 9px;
+  height: 10px;
+  border-width: 0 2px;
+  border-color: currentColor;
+  margin-left: 0;
+}
+
+@media (hover: hover) {
+  .autoplay-toggle:hover::before {
+    border-color: currentColor;
+  }
+}
+
+.autoplay-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.autoplay-toggle:active::before {
+  background: var(--bg-bottom);
+}
+
+/* ==========================================================================
+   Minimalist Home Destination Shell
+   ========================================================================== */
+
+.home-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #f3efe8;
+  color: #191816;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(1.8rem, 4vw, 3.2rem);
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+  transition: clip-path 1.15s var(--ease-silk);
+}
+
+body.is-home .home-shell {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
+
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(25, 24, 22, 0.12);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.85s var(--ease-silk) 0.4s,
+    transform 0.95s var(--ease-silk) 0.4s;
+}
+
+body.is-home .home-top {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.home-brand {
+  font-family: var(--font-editorial);
+  font-weight: 300;
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+}
+
+.home-brand em {
+  font-style: italic;
+}
+
+.home-back {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid rgba(25, 24, 22, 0.22);
+  color: #191816;
+  transition:
+    background-color 0.45s var(--ease-silk),
+    color 0.45s var(--ease-silk);
+}
+
+.home-back:hover {
+  background: #191816;
+  color: #f3efe8;
+}
+
+.home-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 2.8vw, 2.8rem);
+  align-items: center;
+  padding-top: clamp(1.5rem, 4vh, 2.8rem);
+  min-height: 0;
+}
+
+.home-frame {
+  aspect-ratio: 3 / 4;
+  max-height: 66vh;
+  width: 100%;
+  overflow: hidden;
+  background: #e5dfd6;
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 1s var(--ease-silk) 0.48s,
+    transform 1.2s var(--ease-silk) 0.48s;
+}
+
+.home-frame:nth-child(2) {
+  transition-delay: 0.58s;
+}
+.home-frame:nth-child(3) {
+  transition-delay: 0.68s;
+}
+
+body.is-home .home-frame {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.home-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 1.5s var(--ease-silk) 0.45s;
+}
+
+body.is-home .home-frame img {
+  transform: scale(1);
+}
+
+.home-frame--full {
+  background: #ebe6dd;
+}
+
+.home-frame--full img {
+  object-fit: contain;
+}
+
+.home-frame--detail img {
+  transform-origin: 50% 24%;
+}
+
+body.is-home .home-frame--detail img {
+  transform: scale(2.2);
+}
+
+/* ==========================================================================
+   Custom Sculptural Dual-Ring Pointer
+   ========================================================================== */
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--fg);
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 1px solid var(--fg-hairline);
+  will-change: transform;
+  transition: border-color 0.4s ease, opacity 0.25s ease;
+}
+
+.cursor.is-hover .cursor-ring {
+  opacity: 0.35;
+}
+
+.cursor.is-hover .cursor-dot {
+  opacity: 0;
+}
+
+.cursor.is-card .cursor-ring {
+  border-color: var(--fg);
+}
+
+@media (max-width: 720px) {
+  .masthead {
+    padding-top: min(5vh, 3rem);
+  }
+
+  .masthead-title {
+    font-size: min(8.5vw, 8.5vh, 4.4rem);
+    letter-spacing: calc(0.06em + var(--motion-tracking, 0em));
+  }
+
+  .rail {
+    right: 50%;
+    top: auto;
+    bottom: 1.1rem;
+    transform: translateX(50%);
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .rail-tick {
+    width: 24px;
+    height: 18px;
+    justify-content: center;
+  }
+
+  .rail-tick.is-active .rail-line {
+    width: 24px;
+  }
+
+  .portal-dock {
+    bottom: 3.4rem;
+  }
+
+  .autoplay-toggle {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(3.4rem, env(safe-area-inset-bottom));
+  }
+
+  .home-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .home-frame:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}
+
+.rail[hidden],
+.has-showroom-error .curtain {
+  display: none;
+}
+
+#showroomError {
+  position: fixed;
+  z-index: 50;
+  inset: 48% 8% auto;
+  margin: 0;
+  text-align: center;
+  color: var(--fg);
+}
+
+.rail--many {
+  max-height: 65dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.rail--many .rail-tick { flex-shrink: 0; }
+@media (max-width: 720px) {
+  .rail--many { max-width: calc(100vw - 30px); overflow-x: auto; overflow-y: hidden; }
+}
